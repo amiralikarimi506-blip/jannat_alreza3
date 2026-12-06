@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه جامع جنت الرضا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Vazirmatn',sans-serif;
+ background:#071c17;
+ color:#f8f3e7;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ background:linear-gradient(140deg,#123c2d,#071c17);
+ border-bottom:1px solid #b99443;
+}
+.logo{
+ width:65px;height:65px;
+ margin:auto;
+ border:2px solid #d5b45b;
+ border-radius:50%;
+ display:grid;place-items:center;
+ color:#e7c56d;font-size:30px;
+}
+header h1{color:#e7c56d;margin:12px 0 3px}
+header p{font-size:13px;color:#c5cabb;margin:0}
+main{max-width:480px;margin:25px auto;padding:15px}
+.welcome{text-align:center;margin-bottom:22px}
+.welcome h2{color:#e7c56d;font-size:22px}
+.welcome p{font-size:13px;color:#c2cbbf}
+.panel{
+ background:#102a22;
+ border:1px solid #45664e;
+ border-radius:18px;
+ padding:20px;
+ box-shadow:0 12px 35px #0005;
+}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{
+ flex:1;padding:12px 5px;
+ border:1px solid #59715a;
+ border-radius:10px;
+ background:#17382b;color:white;
+ font-family:inherit;
+ cursor:pointer;
+}
+.tabs button.active{
+ background:#d3ad55;color:#10271d;
+ font-weight:bold;
+}
+h3{color:#e5c36d;margin-top:0}
+label{display:block;font-size:13px;margin:13px 0 7px}
+input{
+ width:100%;padding:13px;
+ border-radius:9px;
+ border:1px solid #526c5a;
+ background:#091e18;color:white;
+ font-family:inherit;
+ outline:none;
+}
+input:focus{border-color:#e5c36d}
+.submit{
+ width:100%;padding:13px;
+ margin-top:20px;
+ border:0;border-radius:10px;
+ background:#d5b15d;color:#14251b;
+ font-family:inherit;font-weight:bold;
+ font-size:15px;cursor:pointer;
+}
+.notice{
+ background:#193b2d;padding:12px;
+ border-radius:10px;
+ font-size:12px;color:#d7dfd1;
+ margin-top:15px;line-height:2;
+}
+.news{
+ margin-top:22px;
+ padding:18px;
+ background:#102a22;
+ border:1px solid #45664e;
+ border-radius:15px;
+}
+.news h3{margin-bottom:10px}
+.news p{font-size:13px;color:#c5cabb;line-height:2}
+footer{text-align:center;padding:25px;color:#9eaa9d;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦</div>
+ <h1>جنت الرضا</h1>
+ <p>سامانه جامع فرهنگی و تربیتی</p>
+</header>
+
+<main>
+ <div class="welcome">
+  <h2>به خانواده جنت الرضا خوش آمدید</h2>
+  <p>پایگاه ارتباطی اعضا و خادمان مجموعه</p>
+ </div>
+
+ <section class="panel">
+  <div class="tabs">
+   <button id="loginTab" class="active" onclick="showPage('login')">ورود اعضا</button>
+   <button id="registerTab" onclick="showPage('register')">ثبت نام</button>
+  </div>
+
+  <form id="login" onsubmit="demo(event,'ورود')">
+   <h3>ورود به حساب کاربری</h3>
+   <label>نام کاربری</label>
+   <input type="text" placeholder="نام کاربری خود را وارد کنید" required>
+   <label>رمز عبور</label>
+   <input type="password" placeholder="رمز عبور" required>
+   <button class="submit">ورود به سامانه</button>
+  </form>
+
+  <form id="register" class="hidden" onsubmit="demo(event,'ثبت نام')">
+   <h3>عضویت در جنت الرضا</h3>
+   <label>نام</label>
+   <input type="text" placeholder="نام" required>
+   <label>نام خانوادگی</label>
+   <input type="text" placeholder="نام خانوادگی" required>
+   <label>نام کاربری پیشنهادی</label>
+   <input type="text" placeholder="نام کاربری" required>
+   <label>رمز عبور</label>
+   <input type="password" placeholder="انتخاب رمز عبور" required minlength="8">
+   <button class="submit">ثبت درخواست عضویت</button>
+  </form>
+
+  <div class="notice">
+   🔒 اطلاعات اعضا باید با رعایت حریم خصوصی و پس از فعال‌سازی سامانه امن ثبت شوند.
+  </div>
+ </section>
+
+ <section class="news">
+  <h3>📢 اخبار و اطلاعیه‌ها</h3>
+  <p>به سامانه جامع جنت الرضا خوش آمدید.</p>
+  <p>اطلاعیه‌های جلسات و برنامه‌های فرهنگی مجموعه در این بخش قرار خواهند گرفت.</p>
+ </section>
+</main>
+
+<footer>
+ مجموعه فرهنگی تربیتی جنت الرضا
+ <br>تمام حقوق محفوظ است.
+</footer>
+
+<script>
+function showPage(page){
+ document.getElementById('login').classList.toggle('hidden',page!=='login');
+ document.getElementById('register').classList.toggle('hidden',page!=='register');
+ document.getElementById('loginTab').classList.toggle('active',page==='login');
+ document.getElementById('registerTab').classList.toggle('active',page==='register');
+}
+function demo(e,action){
+ e.preventDefault();
+ alert(action+' در نسخه نمایشی فعال نیست. سامانه هنوز به پایگاه داده متصل نشده است.');
+}
+</script>
+</body>
+</html>
